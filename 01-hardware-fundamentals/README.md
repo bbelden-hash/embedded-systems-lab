@@ -13,4 +13,39 @@
 ```
 
 ### ESP32 LED Control Through Direct Register Manipulation
+Initial development board --  
+ESP32-C3 SuperMini (HW-466AB):  
+(~22.5 x 18 mm)  
+Processor: Espressif 32-bit single-core RISC-V up to 160 MHz  
+Memory: 400 KB SRAM, 384 KB ROM, 4 MB flash  
+Wireless: 2.4 GHz Wi-Fi and Bluetooth 5 (LE)  
+I/O & Interfaces: 16 GPIO pins (3.3V logic)  
+Power: 5V via USB-C  
+
+
+Why did I decide to start with the ESP32-C3 SuperMini?  
+The ESP32-C3 uses a 32-bit RISC-V processor, which connects directly to the computer architecture and RISC-V work I already have a solid grasp of.  
+
+I will use the ESP32-C3 SuperMini to: learn GPIO, memory-mapped registers, bitwise operations, ```volatile```, interrupts, and timers.  
+Eventually I will compare different CPU architectures and how different architectures interact with similar microcontroller peripherals.  
+
+ESP32-C3 SuperMini pins:  
+LEFT SIDE  
+5V - power connection associated with the USB 5-volt supply.  
+G (Ground) - acts as the 0 V common electrical reference point for circuit, current flows from a positive voltage pin through component and returns to G to complete the loop.  
+3.3V - board's 3.3-volt power connection.  
+4, 3, 2, 1, 0 - GPIO pins, connections to the processor's general-purpose input/output system, configure as inputs or outputs.  
+RIGHT SIDE  
+5, 6, 7, 8, 9, 10, 20, 21 - GPIO pins  
+
+
+
+
+
+
+
+
+
+
+
 
