@@ -38,7 +38,11 @@ G (Ground) - acts as the 0 V common electrical reference point for circuit, curr
 RIGHT SIDE  
 5, 6, 7, 8, 9, 10, 20, 21 - GPIO pins  
 
+Reference: Espressif's ESP32-C3 Technical Reference Manual (TRM)  
+<https://documentation.espressif.com/esp32-c3_technical_reference_manual_en.pdf>
+
 Peripheral Programming = changing one bit while preserving other bits!
+
 
 
 
