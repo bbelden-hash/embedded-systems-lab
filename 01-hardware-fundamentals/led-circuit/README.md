@@ -32,7 +32,10 @@ Current flows through the resistor
 Current passes through the forward-biased LED  
 Current returns to GND  
 The LED emits light  
-When GPIO3 is set LOW, there is ~0V across the complete series circuit, so the LED turns off. 
+When GPIO3 is set LOW, there is ~0V across the complete series circuit, so the LED turns off.  
+
+LED1 electrical schematic:  
+<img src="images/led1_electrical_schematic.png" alt="LED1" width="500">
 
 
 
