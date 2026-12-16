@@ -12,7 +12,7 @@
 ├── README.md
 ```
 
-### ESP32 LED Control Through Direct Register Manipulation
+### The microcontroller:
 Initial development board --  
 ESP32-C3 SuperMini (HW-466AB):  
 (~22.5 x 18 mm)  
