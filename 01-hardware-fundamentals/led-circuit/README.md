@@ -15,5 +15,24 @@ Calculating the current: ```I = 1.3/330```, ```I = 0.00394 A```
 As 1.3 represents the voltage pushing through the resistor and 330 is the resistance, why does ~3.94 mA represent the current per the LED?  
 Connection in series: same current flows through both components because there is only one path for current -- current same through every component.  
 
+GPIO3: default drive strength of ```10 mA```  
+Drive strength settings does not require one to use full 10 mA. Don't confuse an absolute maximum rating with a normal operating target. Designing with comfortable margins rather than trying to extract the maximum possible current from GPIO.  
+For the first experiment -- ```~4 mA```  
+
+The electrical path will be:  
+1) ESP32-C3 GPIO3  
+2) 330 resistor  
+3) LED anode (p-side)  
+4) LED cathode (n-side)  
+5) ESP32-C3 GND (0V)  
+
+LED light ...  when the GPIO3 is configured as an output and set HIGH:  
+GPIO3 provides ~3.3V  
+Current flows through the resistor  
+Current passes through the forward-biased LED  
+Current returns to GND  
+The LED emits light  
+When GPIO3 is set LOW, there is ~0V across the complete series circuit, so the LED turns off. 
+
 
 
