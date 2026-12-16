@@ -53,7 +53,21 @@ IO MUX                  0x60009000              0x60009FFF
 ```
 Peripheral Programming = changing one bit while preserving other bits!
 
-
+C will be the main programming language used here ...  
+The ESP32-C3 has the 32-bit RISC-V CPU. When C accesses a memory-mapped register, the compiler translates the access into machine instructions.  
+At a conceptual level:  
+```text
+C source:
+    GPIO_REGISTER = (1u << 4);
+                |
+(Compiler translates C into machine instructions)
+RISC-V instruction concept:
+    sw -- store a 32-bit value to memory
+                |
+(CPU issues a memory write)
+ESP32-C3 peripheral hardware:
+    GPIO reg receives the write and changes its corresponding hardware state.
+```
 
 
 
