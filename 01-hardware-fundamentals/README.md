@@ -69,6 +69,19 @@ ESP32-C3 peripheral hardware:
     GPIO reg receives the write and changes its corresponding hardware state.
 ```
 
+#### Two ways to manipulate GPIO registers
+- ```GPIO_OUT_REG```: represents the current output values of GPIO pins.
+- ```GPIO_OUT_W1TS_REG```: writing a 1 to a bit sets that output bit without affecting the other bits.  
+Ex:  
+Output register currently contains: ```00000000 00000000 00000000 00000001```  
+This means GPIO0 is HIGH.  
+Want to set GPIO4 HIGH while leaving GPIO0 unchanged?  
+Writing ```0x10``` to ```GPIO_OUT_W1TS_REG``` produces the equivalent result: ```00000000 00000000 00000000 00010001```  
+From above -- GPIO0 remains HIGH, and GPIO4 becomes HIGH.  
+This is a note on usefulness -- user doesn't need to read the entire output register, modify one bit, and write the whole value back.  
+
+
+
 
 
 
