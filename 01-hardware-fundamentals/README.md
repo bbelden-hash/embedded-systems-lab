@@ -109,6 +109,10 @@ Mode - Output, Purpose - Drive an external signal
 ```GPIO_ENABLE_W1TS_REG``` = ```(1u << 4)```; - enables the output driver for GPIO4  
 ```GPIO_ENABLE_W1TC_REG``` = ```(1u << 4)```; - disables the output driver for GPIO4.  
 
+- GPIO matrix: routes internal peripheral signals.  
+- IO MUX: selects the pin's function and electrical configuration.  
+
+
 
 
 
