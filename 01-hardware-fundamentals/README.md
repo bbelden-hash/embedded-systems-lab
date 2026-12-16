@@ -41,6 +41,16 @@ RIGHT SIDE
 Reference: Espressif's ESP32-C3 Technical Reference Manual (TRM)  
 <https://documentation.espressif.com/esp32-c3_technical_reference_manual_en.pdf>
 
+TRM gives the peripheral base address in Chapter 3, Section 3.3.5.1.  
+Table 3.3-3 Relevant Portion:
+```text
+Peripheral              Starting address        Ending address
+UART Controller 0       0x60000000              0x60000FFF
+SPI Controller 1        0x60002000              0x60002FFF
+SPI Controller 0        0x60003000              0x60003FFF
+GPIO                    0x60004000              0x60004FFF
+IO MUX                  0x60009000              0x60009FFF
+```
 Peripheral Programming = changing one bit while preserving other bits!
 
 
