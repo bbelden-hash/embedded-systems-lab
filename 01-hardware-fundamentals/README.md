@@ -80,6 +80,29 @@ Writing ```0x10``` to ```GPIO_OUT_W1TS_REG``` produces the equivalent result: ``
 From above -- GPIO0 remains HIGH, and GPIO4 becomes HIGH.  
 This is a note on usefulness -- user doesn't need to read the entire output register, modify one bit, and write the whole value back.  
 
+#### GPIO direction and pin configuration
+A GPIO pin must be configured as an output before use to drive an external circuit ...  
+Output value: Should the pin be HIGH or LOW?  
+Output enable: Is the pin configured to actively drive its output? 
+ 
+What does it mean when it is stated value versus enable? -- GPIO4  
+One can configure its output value to HIGH, but if GPIO4 output driver is disabled, it will not actively drive the pin HIGH.  
+```text
+Output value register
+Controls the intended output state.
+1 = HIGH
+0 = LOW
+Output enable register
+Controls whether the GPIO output driver is enabled.
+1 = Output enabled
+0 = Output disabled
+
+Both configured correctly
+Output value = 1
+Output enable = 1
+GPIO4 actively drives HIGH
+```
+
 
 
 
