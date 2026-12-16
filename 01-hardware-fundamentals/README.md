@@ -84,7 +84,7 @@ This is a note on usefulness -- user doesn't need to read the entire output regi
 A GPIO pin must be configured as an output before use to drive an external circuit ...  
 Output value: Should the pin be HIGH or LOW?  
 Output enable: Is the pin configured to actively drive its output? 
- 
+
 What does it mean when it is stated value versus enable? -- GPIO4  
 One can configure its output value to HIGH, but if GPIO4 output driver is disabled, it will not actively drive the pin HIGH.  
 ```text
@@ -102,6 +102,12 @@ Output value = 1
 Output enable = 1
 GPIO4 actively drives HIGH
 ```
+A GPIO pin can operate in different modes ...  
+Mode - Input, Purpose - Read an external signal  
+Mode - Output, Purpose - Drive an external signal  
+```GPIO_ENABLE_REG``` - register controls with GPIO output drivers are enabled.  
+```GPIO_ENABLE_W1TS_REG``` = ```(1u << 4)```; - enables the output driver for GPIO4  
+```GPIO_ENABLE_W1TC_REG``` = ```(1u << 4)```; - disables the output driver for GPIO4.  
 
 
 
