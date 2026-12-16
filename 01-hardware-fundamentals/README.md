@@ -109,8 +109,14 @@ Mode - Output, Purpose - Drive an external signal
 ```GPIO_ENABLE_W1TS_REG``` = ```(1u << 4)```; - enables the output driver for GPIO4  
 ```GPIO_ENABLE_W1TC_REG``` = ```(1u << 4)```; - disables the output driver for GPIO4.  
 
-- GPIO matrix: routes internal peripheral signals.  
-- IO MUX: selects the pin's function and electrical configuration.  
+GPIO matrix: routes internal peripheral signals.  
+IO MUX: selects the pin's function and electrical configuration.  
+#### Pins on the ESP32-C3 SuperMini board:
+* GPIO2, GPIO8, and GPIO9 are strapping pins. Their electrical levels during startup can affect boot configuration.  
+* GPIO12--GPIO17 are generally reserved for flash connections.  
+* GPIO18 and GPIO19 are used for USB-JTAG by default.  
+* GPIO4--GPIO7 have JTAG-related alternate functions.  
+
 
 
 
