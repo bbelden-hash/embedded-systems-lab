@@ -149,7 +149,9 @@ No beep
 No beep
 5. Left blue rail to right blue rail
 No beep
-``` 
+```
+Measuring resistance: Before installing resistors on the breadboard, they were also checked and measured using the Klein Tools MM325.  
+
 
 
 

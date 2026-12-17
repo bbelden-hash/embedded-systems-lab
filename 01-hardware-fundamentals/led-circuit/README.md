@@ -35,7 +35,18 @@ The LED emits light
 When GPIO3 is set LOW, there is ~0V across the complete series circuit, so the LED turns off.  
 
 LED1 electrical schematic:  
-<img src="images/led1_electrical_schematic.png" alt="LED1" width="500">
+<img src="images/led1_electrical_schematic.png" alt="LED1" width="500">  
+
+#### Resistor:
+A typical four-band 330 resistor with a 5% tolerance has the following color bands:  
+Band 1: Orange, 3  
+Band 2: Orange, 3  
+Band 3: Brown, x 10  
+Band 4: Gold, +-5% tolerance  
+33 x 10 = 330  
+When measuring the resistance; the selection on the multimeter was the 2k range.  
+Always perform resistance measurements on unpowered components and circuits.  
+
 
 
 
