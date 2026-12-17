@@ -47,4 +47,14 @@ Band 4: Gold, +-5% tolerance
 When measuring the resistance; the selection on the multimeter was the 2k range.  
 Always perform resistance measurements on unpowered components and circuits.  
 
+#### Experiment 1 mesurements ~  
+Component: R1
+Nominal resistance: 330R  
+Measured resistance: ~337R  
+Percentage deviation: +2.12%  
+Measurement instrument: Klein Tools MM325  
+Measurement range: 2kR  
+
+
+
 
