@@ -152,6 +152,11 @@ No beep
 ```
 Measuring resistance: Before installing resistors on the breadboard, they were also checked and measured using the Klein Tools MM325.  
 
+For resistors:  
+R = ohms  
+K = kiloohms (x 1000)  
+M = megaohms (x 1000000)  
+
 
 
 

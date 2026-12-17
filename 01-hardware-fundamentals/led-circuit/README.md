@@ -6,7 +6,7 @@ The first experiment I have chosen to do feels necessary. Lighting an LED. When 
 From Ohm's law (V=IR):  
 - Supply voltage: 3.3V  
 - Color LED forward voltage: ~2.0V  
-- Resistor: 330  
+- Resistor: 330R  
 
 The resistor does not need to absorb the entire 3.3V. The LED uses ~2.0V, leaving the remaining voltage across the resistor.  
 ```V_R = 3.3 - 2.0 = 1.3V```  
@@ -38,12 +38,12 @@ LED1 electrical schematic:
 <img src="images/led1_electrical_schematic.png" alt="LED1" width="500">  
 
 #### Resistor:
-A typical four-band 330 resistor with a 5% tolerance has the following color bands:  
+A typical four-band 330R resistor with a 5% tolerance has the following color bands:  
 Band 1: Orange, 3  
 Band 2: Orange, 3  
 Band 3: Brown, x 10  
 Band 4: Gold, +-5% tolerance  
-33 x 10 = 330  
+33 x 10 = 330R  
 When measuring the resistance; the selection on the multimeter was the 2k range.  
 Always perform resistance measurements on unpowered components and circuits.  
 
