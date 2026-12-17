@@ -117,7 +117,7 @@ IO MUX: selects the pin's function and electrical configuration.
 * GPIO18 and GPIO19 are used for USB-JTAG by default.  
 * GPIO4--GPIO7 have JTAG-related alternate functions.  
 
-#### Initial breadboard:
+### Initial breadboard:
 providing electrical connections without requiring soldering ...  
 Bojack 830 tie-point  
 NOTES:  
