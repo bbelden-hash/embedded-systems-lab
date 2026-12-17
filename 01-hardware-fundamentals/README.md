@@ -117,6 +117,15 @@ IO MUX: selects the pin's function and electrical configuration.
 * GPIO18 and GPIO19 are used for USB-JTAG by default.  
 * GPIO4--GPIO7 have JTAG-related alternate functions.  
 
+#### Initial breadboard:
+providing electrical connections without requiring soldering ...  
+Bojack 830 tie-point  
+NOTES:  
+Underneath the plastic housing are conductive metal clips. These clips serve two purposes:  
+- Physically grip component leads and jumper wires.  
+- Electrically connect components inserted into the same conductive strip.  
+
+
 
 
 
