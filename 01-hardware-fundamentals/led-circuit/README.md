@@ -48,5 +48,3 @@ When measuring the resistance; the selection on the multimeter was the 2k range.
 Always perform resistance measurements on unpowered components and circuits.  
 
 
-
-

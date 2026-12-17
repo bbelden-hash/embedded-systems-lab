@@ -157,6 +157,11 @@ R = ohms
 K = kiloohms (x 1000)  
 M = megaohms (x 1000000)  
 
+For testing of the resistor:  
+One jumper wire into A10, another jumper wire into A15  
+One end of the resistor into B10, the other end of the resistor into B15  
+Touch each probe from the multimeter to the ends of the jumper wires  
+
 
 
 
