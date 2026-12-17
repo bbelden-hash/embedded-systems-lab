@@ -55,6 +55,20 @@ Percentage deviation: +2.12%
 Measurement instrument: Klein Tools MM325  
 Measurement range: 2kR  
 
+#### LED polarity -- orientation  
+- Anode (A): longer lead  
+- Cathode (K): shorter lead and flat edge of the housing  
+
+An LED is a semiconductor diode that emits light when sufficient forward current flows through it.  
+
+Forward and reverse bias:  
+Forward bias: Anode at higher voltage than cathode. With sufficient voltage, the LED conducts.  
+Reverse bias: Cathode at higher voltage than anode. Normally, only a tiny leakage current flows.  
+When calculating the required resistor, assumed forward voltage of LED had 2.0V.  
+Forward voltage is the voltage across the LED when it conducts a particular forward current.  
+
+
+
 
 
 
