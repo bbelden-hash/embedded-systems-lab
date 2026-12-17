@@ -125,6 +125,33 @@ Underneath the plastic housing are conductive metal clips. These clips serve two
 - Physically grip component leads and jumper wires.  
 - Electrically connect components inserted into the same conductive strip.  
 
+Breadboard component (center) area connectivity:
+```text
+A10 -> E10 Beep
+A10 -> B10 Beep
+A10 -> A11 No beep
+A10 -> F10 No beep
+A10 -> J10 No beep 
+```
+Power rails: distribute supply voltage and ground to multiple components.  
+Red (+): Positive supply voltage, such as 3.3V  
+Blue (-): Ground (GND)  
+
+Breadboard power rail connectivity:
+```text
+1. Top and bottom of the left red rail
+Beep
+2. Top and bottom of the left blue rail
+Beep
+3. Left red rail to left blue rail
+No beep
+4. Left red rail to right red rail
+No beep
+5. Left blue rail to right blue rail
+No beep
+``` 
+
+
 
 
 
