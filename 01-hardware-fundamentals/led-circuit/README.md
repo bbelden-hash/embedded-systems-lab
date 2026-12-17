@@ -67,6 +67,83 @@ Reverse bias: Cathode at higher voltage than anode. Normally, only a tiny leakag
 When calculating the required resistor, assumed forward voltage of LED had 2.0V.  
 Forward voltage is the voltage across the LED when it conducts a particular forward current.  
 
+#### The LED circuit  
+Three electrical nodes:
+```text
+Node        Breadboard connections            Connected components
+N1             A30, B30                       GPIO3 to resistor input
+N2             B40, D40                    Resistor output to LED anode
+N3             A42, D42                       LED cathode to GND
+```
+1) Place the resistor:  
+Insert 330R resistor into -  
+First lead: ```B30```  
+Second lead: ```B40```  
+2) Place the LED:  
+Insert the red LED into -  
+Anode: ```D40```  
+Cathode: ```D42```  
+3) Install the jumper wires:  
+GPIO3 jumper: ```A30```  
+GND jumper: ```A42```  
+
+Because the LED and the resistor share the same internal metal strip in the breadboard (```B40``` and ```D40```) this requires no jumper wire. Sharing the same internal metal strip creates the electrical connection between the resistor and LED.  
+
+##### Verifying continuity within each node  
+Klein Tools MM325:  
+* Black probe in ```COM```  
+* Red probe in ```V(ohms)```  
+* Dial set to audible continuity mode.  
+
+The three tests:  
+Black probe: A30 jumper, Red probe: Resistor lead at B30 -- N1 to N2  
+Black probe: Resistor lead at B40, Red probe: LED anode at D40 -- N2 to N3  
+Black probe: LED cathode at D42, Red probe: A42 jumper -- N1 to N3  
+After the three tests, switch the multimeter to the 2kR range and measure between N1 and N2.  
+This confirms that the resistor has not been accidentally bypassed during assembly.  
+
+Another test is to isolate the LED --  
+Insert a spare jumper into A40 (N2)  
+Use the existing jumper in A42 (N3)  
+Set the multimeter to diode test mode  
+Connect the red probe to A40 and the black probe to A42  -- forward bias ~1.7-2.0V  
+
+Final short-circuit check  
+Set multimeter to continuity mode.  
+Connect the probes to the jumpers at A30 and A42  
+Hold them steadily for three seconds, ensuring the exposed metal ends do not touch each other.  
+Reverse the probes and repeat.  
+
+#### Separating hardware verification from software verification  
+Temporarily powering the LED using the ESP32-C3's 3.3V supply pin instead of GPIO3.  
+Why use the 3.3V pin first?  
+- If the LED illuminates using the 3.3V supply, know our physical circuit works.  
+- If it subsequently fails when connected to GPIO3, we can concentrate on GPIO configuration and firmware.  
+```text
+ESP32-C3 pin            Breadboard connection
+3.3                         A30
+G (Ground)                  A42
+
+ESP32-C3 3.3V
+     |
+   Jumper
+     |
+    A30
+     |
+ B30 ----[330R]---- B40
+                     |
+                    D40 (Anode)
+                     |
+                    LED
+                     |
+                    D42 (Cathode)
+                     |
+                    A42
+                     |
+                   Jumper
+ESP32-C3 GND        
+```
+
 
 
 
