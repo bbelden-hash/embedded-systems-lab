@@ -177,6 +177,28 @@ In ```02-bare-metal``` I will avoid the ESP-IDF development environment to imple
 For now I will use ESP-IDF for startup, compilation, linking and flashing. Configuration to GPIO3 through direct register manipulation will still happen. I will avoid ```gpio_set_level()```, ```gpio_config()``` and other GPIO driver abstractions.  
 This progression will allow me to compare the implementation with the infrastructure provided by ESP-IDF to my custom infrastructure.  
 
+Here, I will not treat ESP-IDF as a black box. We will examine its generated files, assembly, linker maps and build commands so that I have a reference when developing my own infrastructure.  
+#### Initial ESP-IDF development environment
+```text
+Component               Installed version
+Host OS                 Ubuntu 24.04.5 LTS
+Host architecture       x86-64
+Git                     2.43.0
+Native GCC              13.3.0
+CMake                   3.28.3
+Ninja                   1.11.1
+Python                  3.12.3
+ESP-IDF                 5.5.4
+RISC-V GCC              14.2.0
+```
+NOTE: two distinct C compilers available on the same computer  
+```text
+Property        Native compiler             Cross-compiler
+Executable          gcc                   riscv32-esp-elf-gcc
+Runs on            x86-64                      x86-64
+Default target     x86-64                      RISC-V
+Intended use    Ubuntu programs           Embedded firmware
+```
 
 
 
