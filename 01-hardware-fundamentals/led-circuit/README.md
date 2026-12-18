@@ -121,10 +121,10 @@ Why use the 3.3V pin first?
 - If it subsequently fails when connected to GPIO3, we can concentrate on GPIO configuration and firmware.  
 ```text
 ESP32-C3 pin            Breadboard connection
-3.3                         A30
-G (Ground)                  A42
+3.3                         A60
+G (Ground)                  A61
 
-ESP32-C3 3.3V
+ESP32-C3 3.3V (A60)
      |
    Jumper
      |
@@ -141,7 +141,7 @@ ESP32-C3 3.3V
                     A42
                      |
                    Jumper
-ESP32-C3 GND        
+ESP32-C3 GND (A61)       
 ```
 
 
