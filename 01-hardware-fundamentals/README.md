@@ -162,6 +162,18 @@ One jumper wire into A10, another jumper wire into A15
 One end of the resistor into B10, the other end of the resistor into B15  
 Touch each probe from the multimeter to the ends of the jumper wires  
 
+### Firmware: hardware - software relationship  
+There are two distinct computer systems involved in embedded development:  
+
+Host machine: Dell XPS13 running Ubuntu  
+Writes, compiles, links and transfers firmware.  
+|  
+USB -- compiled firmware  
+|  
+Target machine: ESP32-C3  
+Executes the compiled RISC-V instructions and controls hardware.  
+
+
 
 
 
