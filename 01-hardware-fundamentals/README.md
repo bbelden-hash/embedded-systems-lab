@@ -172,38 +172,13 @@ USB -- compiled firmware
 |  
 Target machine: ESP32-C3  
 Executes the compiled RISC-V instructions and controls hardware.  
-I decided to avoid the ESP-IDF development environment to implement the communication infrastructure myself. This is something I wanted to do/learn. I am very interested.  
-#### Genuine bare-metal  
-```text
-Component                               Approach
-ESP-IDF framework                          No
-Arduino framework                          No
-FreeRTOS                                No, until study RTOS fundamentals
-Hardware abstraction layer (HAL)        Write own (HAL9000?)
-Peripheral drivers                      Write own
-Startup assembly                        Write own 
-Linker scripts                          Write own
-Memory-mapped I/O                       Direct register access
-Build system                            GNU Make
-Interrupt handlers                      Write our own
-Cross-compiler                          GNU RISC-V toolchain
-Firmware flashing utility               Espressif's esptool initially
-```
-With a conventional ESP-IDF project, much of the initialization happens before C application begins executing:  
-```text
-Conventional ESP-IDF                Bare-metal approach
-Hardware reset                      Hardware reset
-    |                                   |
-ROM bootloader                      ROM bootloader
-    |                                   |
-ESP-IDF bootloader                 my _start assembly
-    |                                   |
-ESP-IDF init                       my runtime init
-    |                                   |
-FreeRTOS                             my main()
-    |                                   |
-app_main()                       hardware registers
-```
+
+In ```02-bare-metal``` I will avoid the ESP-IDF development environment to implement the communication infrastructure myself. This is something I wanted to do/learn. I am very interested.  
+For now I will use ESP-IDF for startup, compilation, linking and flashing. Configuration to GPIO3 through direct register manipulation will still happen. I will avoid ```gpio_set_level()```, ```gpio_config()``` and other GPIO driver abstractions.  
+This progression will allow me to compare the implementation with the infrastructure provided by ESP-IDF to my custom infrastructure.  
+
+
+
 
 
 
