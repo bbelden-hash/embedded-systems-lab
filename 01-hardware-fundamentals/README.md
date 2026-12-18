@@ -173,6 +173,31 @@ USB -- compiled firmware
 Target machine: ESP32-C3  
 Executes the compiled RISC-V instructions and controls hardware.  
 
+Cross compilation:  
+```text
+ HOST: Dell / Ubuntu / x86-64
+ ┌──────────────────────────────┐
+ │         C source code        │
+ │              ↓               │
+ │        Cross-compiler        │
+ │              ↓               │
+ │      RISC-V machine code     │
+ └──────────────┬───────────────┘
+                │
+                │ USB
+                ↓
+ TARGET: ESP32-C3 / RISC-V
+ ┌──────────────────────────────┐
+ │         Flash memory         │
+ │              ↓               │
+ │        RISC-V processor      │
+ │              ↓               │
+ │         GPIO peripheral      │
+ └──────────────┬───────────────┘
+                ↓
+               LED
+```
+
 
 
 
