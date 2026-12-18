@@ -1,4 +1,4 @@
-# Hardware Fundamentals
+# 01
 
 ## Directory layout:
 ```text
@@ -172,31 +172,40 @@ USB -- compiled firmware
 |  
 Target machine: ESP32-C3  
 Executes the compiled RISC-V instructions and controls hardware.  
-
-Cross compilation:  
+I decided to avoid the ESP-IDF development environment to implement the communication infrastructure myself. This is something I wanted to do/learn. I am very interested.  
+#### Genuine bare-metal  
 ```text
- HOST: Dell / Ubuntu / x86-64
- ┌──────────────────────────────┐
- │         C source code        │
- │              ↓               │
- │        Cross-compiler        │
- │              ↓               │
- │      RISC-V machine code     │
- └──────────────┬───────────────┘
-                │
-                │ USB
-                ↓
- TARGET: ESP32-C3 / RISC-V
- ┌──────────────────────────────┐
- │         Flash memory         │
- │              ↓               │
- │        RISC-V processor      │
- │              ↓               │
- │         GPIO peripheral      │
- └──────────────┬───────────────┘
-                ↓
-               LED
+Component                               Approach
+ESP-IDF framework                          No
+Arduino framework                          No
+FreeRTOS                                No, until study RTOS fundamentals
+Hardware abstraction layer (HAL)        Write own (HAL9000?)
+Peripheral drivers                      Write own
+Startup assembly                        Write own 
+Linker scripts                          Write own
+Memory-mapped I/O                       Direct register access
+Build system                            GNU Make
+Interrupt handlers                      Write our own
+Cross-compiler                          GNU RISC-V toolchain
+Firmware flashing utility               Espressif's esptool initially
 ```
+With a conventional ESP-IDF project, much of the initialization happens before C application begins executing:  
+```text
+Conventional ESP-IDF                Bare-metal approach
+Hardware reset                      Hardware reset
+    |                                   |
+ROM bootloader                      ROM bootloader
+    |                                   |
+ESP-IDF bootloader                 my _start assembly
+    |                                   |
+ESP-IDF init                       my runtime init
+    |                                   |
+FreeRTOS                             my main()
+    |                                   |
+app_main()                       hardware registers
+```
+
+
 
 
 
