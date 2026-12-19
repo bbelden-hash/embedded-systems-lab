@@ -240,6 +240,41 @@ JTAG debugging: Setting breakpoints, inspecting registers and memory, and steppi
 8) python -m esptool version -- verify our firmware communication utility  
    ```esptool``` is Espressif's utility for communicating with the microcontroller's bootloader. It can read chip information, access flash memory and transfer firmware.  
 
+#### Retrieving hardware information without writing firmware or modifying flash memory:  
+```text
+python -m esptool --chip esp32c3 \
+    --port /dev/ttyACM0 \
+    --before no_reset \
+    --after no_reset \
+    --no-stub \
+    read_mac
+
+esptool (userspace)
+        ↓
+Linux system calls
+        ↓
+/dev/ttyACM0
+        ↓
+Linux CDC ACM driver
+        ↓
+USB host controller
+        ↓
+Physical USB cable
+        ↓
+ESP32-C3 USB Serial/JTAG peripheral
+        ↓
+ROM bootloader
+        ↓
+Chip information
+
+Chip is ESP32-C3 (QFN32) (revision v0.4)
+Features: WiFi, BLE, Embedded Flash 4MB (XMC)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: ac:a7:04:d8:ff:70
+Enabling default SPI flash mode...
+MAC: ac:a7:04:d8:ff:70
+```
 
 
 
