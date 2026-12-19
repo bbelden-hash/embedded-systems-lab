@@ -207,7 +207,7 @@ To enter ROM download mode:
 Hold BOOT  
 Press and release RST  
 Release BOOT  
- 
+
 USB interface:  
 ```text
 Component           Value                           Meaning
@@ -220,6 +220,28 @@ Description         USB JTAG/serial debug unit      Integrated programming and d
 ESP32-C3's integrated USB Serial/JTAG controller provides two capabilities:  
 Serial communication: Firmware flashing and receiving diagnostic output.  
 JTAG debugging: Setting breakpoints, inspecting registers and memory, and stepping through instructions.  
+#### Steps for initial communication, setup between host and target:  
+1) source ~/esp/esp-idf/export.sh -- activate the ESP-IDF env  
+2) echo $IDF_PATH
+   idf.py --version
+   riscv32-esp-elf-gcc --version -- verify the env  
+3) lsusb (not connected to ESP) -- identify available USB devices   
+    Hold BOOT  
+    Press and release RST  
+    Release BOOT  
+4) lsusb (connected to ESP) -- identifying the newly connected device  
+5) ls -l /dev/ttyACM* -- locate the Linux device file  
+6) lsusb -d 303a:1001 -- examine the USB device tree  
+   lsusb -t  
+7) groups -- verify user permission ...  
+   if current user not a member of the ```dialout``` group  
+   sudo usermod -aG dialout "$USER"  
+   newgrp dialout -- activating new group membership  
+8) python -m esptool version -- verify our firmware communication utility  
+   ```esptool``` is Espressif's utility for communicating with the microcontroller's bootloader. It can read chip information, access flash memory and transfer firmware.  
+
+
+
 
 
 
