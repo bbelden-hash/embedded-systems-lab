@@ -5,10 +5,15 @@
 01-hardware-fundamentals/
 ├── binary-counter/
 ├── button-input/
-├── docs/
-├── images/
 ├── led-circuit/
-├── tests/
+    └── CMakeLists.txt
+    └── main/
+        └── CMakeLists.txt
+        └── main.c
+    └── led1_electrical_schematic.drawio
+    └── images/
+        └── led1_electrical_schematic.png
+    └── README.md
 ├── README.md
 ```
 
@@ -276,6 +281,35 @@ Enabling default SPI flash mode...
 MAC: ac:a7:04:d8:ff:70
 ```
 This is everything for the development environment and hardware communication setup.  
+
+### Build process:  
+```text
+        CMakeLists.txt
+               │
+               ▼
+             CMake
+               │
+               ▼
+          build.ninja
+               │
+               ▼
+             Ninja
+               │
+               ▼
+      RISC-V GCC Toolchain
+               │
+               ▼
+         Object files (.o)
+               │
+               ▼
+             Linker
+               │
+               ▼
+        Executable (.elf)
+               │
+               ▼
+      Firmware image (.bin)
+```
 
 
 
