@@ -200,6 +200,19 @@ Default target     x86-64                      RISC-V
 Intended use    Ubuntu programs           Embedded firmware
 ```
 
+NOTE: The ESP32-C3 has two relevant boot modes:  
+SPI boot mode -- Boots firmware stored in flash memory.  
+ROM download mode -- Allows the host computer to communicate with the chip's built-in firmware loader.  
+USB interface:  
+```text
+Component           Value                           Meaning
+Bus                 003                             USB bus number
+Device              024                             Current USB device number
+Vendor ID           303a                            Espressif
+Product ID          1001                            ESB Serial/JTAG controller
+Description         USB JTAG/serial debug unit      Integrated programming and debugging interface
+```
+
 
 
 
