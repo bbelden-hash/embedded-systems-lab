@@ -275,6 +275,8 @@ MAC: ac:a7:04:d8:ff:70
 Enabling default SPI flash mode...
 MAC: ac:a7:04:d8:ff:70
 ```
+This is everything for the development environment and hardware communication setup.  
+
 
 
 
