@@ -1,0 +1,2 @@
+source /home/bbbelden/Desktop/embedded-systems-lab/01-hardware-fundamentals/led-circuit/build/bootloader/gdbinit/symbols
+source /home/bbbelden/Desktop/embedded-systems-lab/01-hardware-fundamentals/led-circuit/build/bootloader/gdbinit/connect
