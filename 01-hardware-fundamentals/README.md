@@ -202,7 +202,12 @@ Intended use    Ubuntu programs           Embedded firmware
 
 NOTE: The ESP32-C3 has two relevant boot modes:  
 SPI boot mode -- Boots firmware stored in flash memory.  
-ROM download mode -- Allows the host computer to communicate with the chip's built-in firmware loader.  
+ROM download mode -- Allows the host computer to communicate with the chip's built-in firmware loader. 
+To enter ROM download mode:  
+Hold BOOT  
+Press and release RST  
+Release BOOT  
+ 
 USB interface:  
 ```text
 Component           Value                           Meaning
@@ -212,6 +217,11 @@ Vendor ID           303a                            Espressif
 Product ID          1001                            ESB Serial/JTAG controller
 Description         USB JTAG/serial debug unit      Integrated programming and debugging interface
 ```
+ESP32-C3's integrated USB Serial/JTAG controller provides two capabilities:  
+Serial communication: Firmware flashing and receiving diagnostic output.  
+JTAG debugging: Setting breakpoints, inspecting registers and memory, and stepping through instructions.  
+
+
 
 
 
