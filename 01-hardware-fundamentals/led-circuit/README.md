@@ -144,6 +144,31 @@ ESP32-C3 3.3V (A60)
 ESP32-C3 GND (A61)       
 ```
 
+### Firmware creation for ```led-circuit```  
+Objective: control external LED through direct memory-mapped GPIO register manipulation, without using the ESP-IDF GPIO driver.  
+
+NOTE:  
+CMakeLists.txt -- defines the project and integrates it with the ESP-IDF build system.  
+/<source_dir>/CMakeLists.txt -- tells the build system which source files belong to the application component.  
+One operates at the project level, while the other operates at the component level.  
+
+#### Understanding component dependencies  
+LED component will rely on the GPIO component to manipulate the hardware.  
+
+main -- application logic  
+| (uses)  
+led -- device-level operations  
+| (PRIV_REQUIRES gpio_mmio)  
+gpio_mmio -- hardware-level operations  
+
+Choosing a private dependency because design of ```led.h``` so that users of the LED component do not need access to the GPIO driver's interface.  
+For example:  
+- ```main.c``` includes ```led.h```  
+- ```led.c``` includes ```gpio_mmio.h```  
+- ```led.h``` not includes ```gpio_mmio.h```, but ```led.c``` includes ```led.h```  
+
+
+
 
 
 

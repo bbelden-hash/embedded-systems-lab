@@ -6,14 +6,24 @@
 ├── binary-counter/
 ├── button-input/
 ├── led-circuit/
-    └── CMakeLists.txt
-    └── main/
+        └── components/
+                └── gpio_mmio/
+                        └── include/
+                                └── gpio_mmio.h
+                        └── CMakeLists.txt
+                        └── gpio_mmio.c
+                └── led/
+                        └── include/
+                                └── led.h
+                        └── CMakeLists.txt
+                        └── led.c
+        └── images/
+                └── led1_electrical_schematic.png
+        └── main/
+                └── CMakeLists.txt
+                └── main.c
         └── CMakeLists.txt
-        └── main.c
-    └── led1_electrical_schematic.drawio
-    └── images/
-        └── led1_electrical_schematic.png
-    └── README.md
+        └── led1_electrical_schematic.drawio
 ├── README.md
 ```
 
@@ -282,34 +292,89 @@ MAC: ac:a7:04:d8:ff:70
 ```
 This is everything for the development environment and hardware communication setup.  
 
-### Build process:  
+#### ESP32-C3 processor-specific specifications  
+```app_main()```  
+When power on or reset ESP32-C3, the processor does not immediately begin executing the C code.  
+The startup sequence looks as so:  
 ```text
-        CMakeLists.txt
-               │
-               ▼
-             CMake
-               │
-               ▼
-          build.ninja
-               │
-               ▼
-             Ninja
-               │
-               ▼
-      RISC-V GCC Toolchain
-               │
-               ▼
-         Object files (.o)
-               │
-               ▼
-             Linker
-               │
-               ▼
-        Executable (.elf)
-               │
-               ▼
-      Firmware image (.bin)
+         Power on / Reset
+                │
+                ▼
+       First-stage bootloader
+            (ROM)
+                │
+                ▼
+      Second-stage bootloader
+        (Flash memory)
+                │
+                ▼
+       Application startup
+                │
+                ▼
+       C runtime initialization
+                │
+                ▼
+      FreeRTOS initialization
+                │
+                ▼
+       FreeRTOS main task
+                │
+                ▼
+            app_main()
+                │
+                ▼
+            Our code
 ```
+ESP-IDF handles the startup infrastructure and eventually calls the ```app_main()``` function from its main FreeRTOS task.  
+A significant amount of software has already executed before the reach to the first line of the actual myself-written application.  
+
+ROM versus flash memory: two distinct types of memory involved in the startup process  
+```text
+Property                              ROM                           Flash
+Non-volatile                          Yes                            Yes
+Reprogrammable              No, for the ESP32-C3 mask ROM            Yes
+First-stage bootloader             Stored here                        No
+Second-stage bootloader                 No                       Stored here
+Our compiled firmware                   No                       Stored here
+```  
+When flashing the ESP32-C3, programming flash memory, not ROM.  
+
+-- ESP32-C3 does not have a terminal screen.  
+ESP-IDF provides a ```stdout``` stream routed through the configured console interface -- use a serial monitor on the Dell monitor to observe output.  
+
+#### Selecting the target architecture  
+```text
+       HOST                         TARGET
+    Dell XPS 13                   ESP32-C3
+  ┌────────────┐                ┌────────────┐
+  │   x86-64   │                │  RV32      │
+  │   Ubuntu   │                │  RISC-V    │
+  └────────────┘                └────────────┘
+        │                             ▲
+        │    Firmware compilation     │
+        └─────────────────────────────┘
+```
+
+Cross-compilation: process of compiling software on one platform to execute on another -- the host compiler runs on the Dell, but generates 32-bit RISC-V machine instructions for the ESP32-C3.  
+
+1) Setting targets:  
+        return to project root (led-circuit)  
+        execute: ```idf.py set-target esp32c3```  
+
+The execution command will configure the project for the ESP32-C3 and generate its ```sdkconfig``` configuration file -- it does not flash or program the microcontroller.  
+
+When the ESP32-C3 is powered on or reset, the CPU begins executing instructions at a predefined address known as the reset vector. This 'reset vector' is located in the chip's ROM.  
+
+-- connection to computer architecture --  
+imagine: PC from RISC-V CPU simulator  
+Upon reset, the ESP32-C3's processor begins with the PC pointing to its predefined reset entry address.  
+From this location, the instruction execution process begins:  
+1) Fetch an instruction from ROM  
+2) Decode the instruction  
+3) Execute the instruction  
+4) Continue to the next instruction according to the program's control flow.  
+Because the first-stage bootloader is stored in immutable ROM, it cannot be overwritten during ordinary firmware updates.  
+
 
 
 
