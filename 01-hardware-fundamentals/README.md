@@ -358,10 +358,21 @@ ESP-IDF provides a ```stdout``` stream routed through the configured console int
 Cross-compilation: process of compiling software on one platform to execute on another -- the host compiler runs on the Dell, but generates 32-bit RISC-V machine instructions for the ESP32-C3.  
 
 1) Setting targets:  
-        return to project root (led-circuit)  
+        return to project root (led-circuit, binary-counter, button-input)  
         execute: ```idf.py set-target esp32c3```  
 
 The execution command will configure the project for the ESP32-C3 and generate its ```sdkconfig``` configuration file -- it does not flash or program the microcontroller.  
+Upon running ```idf.py set-target esp32c3```, the ESP-IDF now knows that the target utility is the ESP32-C3.  
+During the process CMake is invoked. This selects Ninja as the build system generator and defines a CMake variable specifying our target chip.  
+During the process the cross-compiler, ```riscv32-esp-elf-gcc```, is selected as well. The cross-compiler will not be located inside the application repository or the ESP-IDF framework directory.  
+During the process linker scripts are handled.  
+During the process the components are discovered  
+If configuration is successful:  
+```text
+-- Configuring done (seconds)
+-- Generating done (seconds)
+-- Build files have been written to: .../<project_root>/build
+```
 
 When the ESP32-C3 is powered on or reset, the CPU begins executing instructions at a predefined address known as the reset vector. This 'reset vector' is located in the chip's ROM.  
 
@@ -373,7 +384,111 @@ From this location, the instruction execution process begins:
 2) Decode the instruction  
 3) Execute the instruction  
 4) Continue to the next instruction according to the program's control flow.  
+
+#### Why does Espressif store the first-stage bootloader in immutable ROM?  
 Because the first-stage bootloader is stored in immutable ROM, it cannot be overwritten during ordinary firmware updates.  
+1) Security  
+        The processor has a fixed starting point that cannot be modified by rewriting flash memory.  
+        ROM provides a foundation for secure boot, in which the boot process can verify the authenticity of subsequent firmware stages when the security features are appropriately configured.  
+2) Reliability and recovery  
+        Imagine: flashing new firmware onto the ESP32-C3 and the USB cable becomes disconnected halfway through.  
+        Flash memory may now contain an incomplete or corrupted firmware image.  
+        But the first-stage bootloader remains intact in ROM, the processor can still execute its initial boot code, and enter download mode to receive replacement firmware.  
+
+#### ESP32-C3 32-bit RISC-V versus Dell XPS13 x86-64  
+Consider the C function:  
+```text
+int add(int a, int b) {
+        return a + b;
+} 
+```  
+The representative optimized assembly implementations of that above function:  
+```text
+Dell -- x86-64                          ESP32-C3 -- RISC-V
+add:                                    add:
+    lea eax, [rdi+rsi]                      add a0, a0, a1
+    ret                                     ret
+```
+There are many differences between the two assembly instruction sequences:  
+- Register names and organization.  
+- Available instructions.  
+- Instruction encoding.  
+- Calling conventions.  
+- How function arguments and return values are handled.  
+Both instructions perform the same computation, but their binary instruction encodings are different.  
+
+Where the cross-compiler fits:  
+```text
+                C source code (add.c) 
+                        |
+        Native GCC          RISC-V cross-compiler
+      Runs on x86-64           Runs on x86-64
+            |                        |
+    x86-64 machine code       RISC-V machine code
+```
+Both compilers execute on the Dell, but they generate machine code for different target architectures.  
+If one were to accidentally place an x86-64 machine instruction at an executable memory address on the ESP32-C3, and its program counter pointed to that address ...  
+If supplied x86 machine code instead, the RISC-V decoder would still attempt to interpret the fetched bits according to its own instruction encoding rules -- this could lead to a potential execution of an unintended instruction or raising an illegal-instruction exception.  
+
+#### Linker scripts:  
+A linker script helps determine where sections of the compiled program are placed within the target's memory address space. It can also define symbols corresponding to existing memory locations.  
+
+Upon the build directory populating through ```idf.py set-target esp32c3```, the user will now have a compiler and a linker participating in the development process.  
+
+Why is only the compiler generating valid RISC-V instructions for a ```main.c``` file not sufficient to produce working firmware?  
+The linker determines where program sections reside in the memory address space, but it does not directly allocate CPU registers or cache locations:  
+```text
+Resource                                     Primarily managed by
+General-purpose CPU registers                 Compiler
+Cache contents                             Cache hardware and system software
+Program section addresses                       Linker
+Loading and init program sections         Bootloader and startup code
+Stack and heap usage at runtime           Runtime env and application
+```
+What the linker does ...  
+Consider another C program:  
+```text
+int counter = 5;
+int result;
+
+const char message[] = "Hello";
+void app_main(void) {
+        result = counter + 1;
+}
+```
+The different elements in the above code typically belong to different executable sections:  
+- .text: executable instructions (app_main())  
+- .rodata: read-only data (message[])  
+- .data: initialized writable data (counter = 5)  
+- .bss: zero-initialized data (result)  
+
+The linker uses its linker scripts to determine appropriate addresses for these sections, respecting the available memory regions and their constraints -- writable variables need to reside in writable memory during execution.  
+
+Many projects usually contain multiple independently compiled C files ...  
+Example: a file ```led.c``` might contain a function call that is implemented in a separate file like ```gpio_mmio.c```  
+During compilation, the compiler can generate the function call without knowing its final destination address -- the linker subsequently resolves that reference:  
+```text
+led.c                    gpio_mmio.c
+  │                           │
+  ▼                           ▼
+led.c.obj               gpio_mmio.c.obj
+  │                           │
+  └───────────┬───────────────┘
+              ▼
+            Linker
+              │
+              ▼
+       Resolve references
+       Assign addresses
+       Apply relocations
+              │
+              ▼
+       led_circuit.elf
+```
+The linker's two main responsilities:  
+1) Symbol resolution: connecting references to their definitions.  
+2) Section placement and relocation: establishing addresses and adjusting address-dependent references.  
+
 
 
 
