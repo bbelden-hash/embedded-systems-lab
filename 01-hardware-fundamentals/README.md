@@ -488,6 +488,49 @@ led.c.obj               gpio_mmio.c.obj
 The linker's two main responsilities:  
 1) Symbol resolution: connecting references to their definitions.  
 2) Section placement and relocation: establishing addresses and adjusting address-dependent references.  
+"The linker takes separate pieces of code, matches up all the names so nothing is missing, puts everyhting in its final parking spot, and fills in the exact addresses so the computer knows where to jump."  
+
+#### Linking errors  
+Suppose: declare a function in ```gpio_mmio.h```  
+You can call the function from ```led.c```, but forget to implement it in ```gpio_mmio.c``` --- this is a linker error  
+The distinction is between a function declaration and a function definition.  
+
+Compilation: suppose you have these files:  
+```text
+gpio_mmio.h
+void gpio_set_high(unsigned int pin);  # declaration exists
+
+led.c
+#include "gpio_mmio.h"
+void led_on(void) {
+        gpio_set_high(4); # function call exists
+}
+
+gpio_mmio.c
+// empty implementation file # function definition missing 
+```
+When the compiler processes ```led.c```, it sees the function declaration in ```gpio_mmio.h```.  
+That declaration provides enough information to determine:  
+- The function's name.  
+- The number and types of arguments.  
+- Its return type.  
+- How to generate the function call according to the calling convention.  
+
+The compiler does not need the function's implementation at this stage. It can leave an unresolved external symbol in the object file.  
+
+Linking:  
+```text
+    led.c.obj                   gpio_mmio.c.obj
+needs gpio_set_high           missing definition
+                        |
+                      Linker
+          searches for the referenced symbol
+                        |
+                   Linker error
+         undefined reference to 'gpio_set_high'
+```
+
+
 
 
 
