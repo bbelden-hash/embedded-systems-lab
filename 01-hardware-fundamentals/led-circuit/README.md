@@ -222,7 +222,25 @@ led_circuit.map: Detailed information about symbol addresses and memory allocati
 bootloader.bin: second-stage bootloader image.  
 partition-table.bin: Binary description of the flash partition layout.  
 
+```idf.py set-target esp32c3``` configures the project to target the ESP32-C3 architecture and hardware  
+```idf.py build``` builds the firmware ... the compiler itself executes on the Dell x86-64 processor, but the machine instructions it generates are intended for the ESP32-C3's RISC-V processor.  
 
+If one were to make an analogy in relationship to cooking: configuring is checking your pantry for ingredients and writing out the tailored recipe, while building is actually turning on the stove and making the meal.  
+
+Suppose the user disconnected the ESP32-C3 from the host computer entirely and then executed: ```idf.py build``` ...  
+Would our firmware still compile and link successfully?  
+Downloading the ESP-IDF repository provided the framework, libraries, hardware definitions and build infrastructure -- what was also installed was the RISC-V cross-compilation toolchain.  
+These provide everything the host system needs to build the firmware:  
+```text
+                       Dell XPS 13
+    src code | ESP-IDF | Cross-compiler | Linker scripts
+                            |
+                            |
+                      led_circuit.bin
+------------------------------------------------------------------
+Flashing and execution -- hardware required
+        Dell --USB--> ESP32-C3
+```
 
 
 
