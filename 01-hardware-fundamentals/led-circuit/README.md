@@ -241,6 +241,40 @@ These provide everything the host system needs to build the firmware:
 Flashing and execution -- hardware required
         Dell --USB--> ESP32-C3
 ```
+1) Before linking:  
+When the compiler and assembler produce relocatable object files (```.o```), those files contain things such as:  
+Machine instructions  
+Global variables  
+Symbol tables  
+Sections  
+Relocation entries  
+At this point, the final runtime memory addresses generally have not been determined.  
+2) During linking:  
+The linker receives a linker script, which describes the available memory regions and provides rules for placing sections within those regions.  
+The linker will now know:  
+Which memory regions exist.  
+Where each region begins.  
+How much memory each region contains.  
+Which sections belong in each region.  
+```text
+Object files                    | Linker script
+.text: instructions             | Memory regions
+.rodata: constants              | ORIGIN
+.data: initialized globals      | LENGTH
+.bss: zeero-initialized globals |-------------------------
+                                | Section placement rules
+                                | SECTIONS
+----------------------------------------------------------
+|                            |                           |
+                          Linker
+      Symbol resolution, section placement and relocation
+                             |
+Linked ELF -- runtime memory layout
+0x10000000 .text
+0x10001000 .rodata
+0x20000000 .data
+0x20000100 .bss
+```
 
 
 
