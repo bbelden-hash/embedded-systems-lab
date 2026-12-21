@@ -350,6 +350,14 @@ Segment types:
 ```LOAD``` (6): Describes loadable memory regions  
 ```GNU_STACK``` (1): Describes intended stack permissions  
 
+#### Examining the linker map  
+Helps one understand why the linker produced a particular memory layout.  
+```readelf``` examines the finished executable, the linker map provides details about the linking process itself.  
+* Which input object files contributed to output sections.  
+* Where individual functions and variables were placed.  
+* Which linker-defined symbols were created.  
+* Where alignment and padding were introduced.  
+
 
 
 
