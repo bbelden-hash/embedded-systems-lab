@@ -529,7 +529,14 @@ needs gpio_set_high           missing definition
                    Linker error
          undefined reference to 'gpio_set_high'
 ```
+The linker cannot find a definition for the function, so it cannot resolve the reference.  
 
+Some general rules consist of:  
+If the problem is a missing header file, then the problem is detected by the preprocessor.  
+If the problem is invalid C syntax, then the problem is detected by the compiler.  
+If the problem is an incompatible function argument, then the problem is detected by the compiler.  
+If the problem is a declared and called function with no available definition, then the problem is detected by the linker.  
+If the problem is an invalid memory access during execution, then the problem is detected by/at runtime/hardware.  
 
 
 
