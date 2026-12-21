@@ -329,6 +329,26 @@ The output from the above terminal command will contain the following fields:
 * ```Inf```: Additional section-specific information  
 * ```Al```: Alignment requirement in bytes  
 
+NOTE:  
+```PROGBITS```: contains actual bytes within the ELF file.  
+```NOBITS```: describes memory space without storing corresponding payload bytes in the file.  
+
+Inspecting ELF program headers:  
+```riscv32-esp-elf-readelf -lW build/led_circuit.elf```  
+The columns in correspondence to the program header output:  
+* ```Type```: Purpose of the program header  
+* ```Offset```: Starting byte offset within the ELF file  
+* ```VirtAddr```: Starting virtual or runtime address  
+* ```PhysAddr```: Physical address field  
+* ```FileSiz```: Size of the segment's file image  
+* ```MemSiz```: Size of the segment's memory image  
+* ```Flg```: Read, write and execute attributes  
+* ```Align```: Segment alignment requirement  
+
+Segment types:  
+```RISCV_ATTRIBUT``` (1): RISC-V architectural metadata  
+```LOAD``` (6): Describes loadable memory regions  
+```GNU_STACK``` (1): Describes intended stack permissions  
 
 
 
