@@ -277,6 +277,62 @@ Linked ELF -- runtime memory layout
 ```
 When the flash enacts for the ESP32-C3, the ESP-compatible application image contains segment information that the bootloader uses to load or map firmware into the appropriate memory regions.  
 
+#### The ELF format:  0x7F 0x45 0x4C 0x46
+Conceptual representation:  
+```text
+led_circuit.elf
+│
+├── ELF header
+│   ├── Target architecture
+│   ├── Endianness
+│   └── Entry point address
+│
+├── Program headers
+│   └── Segment loading information
+│
+├── Sections
+│   ├── Machine instructions
+│   ├── Initialized data
+│   ├── Read-only data
+│   ├── Symbol tables
+│   ├── String tables
+│   └── Debugging information
+│
+└── Section header table
+    └── Section descriptions
+```
+Examing the internal structure and metadata of ELF files without executing them: ```readelf```  
+```riscv32-esp-elf-readelf -h build/led_circuit.elf```  
+Conceptual Locations Example:  
+```text
+Location          Address or offset       Relative to               
+Flash storage        0x00010000          Begininng of flash memory
+Runtime memory       0x403802EC          CPU address space
+ELF file             52 (0x34)           Beginning of the ELF file
+```
+Section view: primarily concerned with linking, organization and debugging  
+Segment view: primarily concerned with loading and execution.  
+
+Reading the ELF section header table:  
+```riscv32-esp-elf-readelf -SW build/led_circuit.elf```  
+The actual addresses assigned by the linker to our firmware  
+The output from the above terminal command will contain the following fields:  
+* ```Nr```: Section index  
+* ```Name```: Section name  
+* ```Type```: Type of section contents  
+* ```Addr```: Assigned runtime address, if applicable  
+* ```Off```: Byte offset within the ELF file  
+* ```Size```: Section size in bytes, expressed in hexadecimal  
+* ```ES```: Entry size for sections containing fixed-size entries  
+* ```Flg```: Section attribute flags  
+* ```Lk```: Associated section index  
+* ```Inf```: Additional section-specific information  
+* ```Al```: Alignment requirement in bytes  
+
+
+
+
+
 
 
 
