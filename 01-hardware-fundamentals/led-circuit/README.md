@@ -261,7 +261,7 @@ Object files                    | Linker script
 .text: instructions             | Memory regions
 .rodata: constants              | ORIGIN
 .data: initialized globals      | LENGTH
-.bss: zeero-initialized globals |-------------------------
+.bss: zero-initialized globals  |-------------------------
                                 | Section placement rules
                                 | SECTIONS
 ----------------------------------------------------------
@@ -275,6 +275,7 @@ Linked ELF -- runtime memory layout
 0x20000000 .data
 0x20000100 .bss
 ```
+When the flash enacts for the ESP32-C3, the ESP-compatible application image contains segment information that the bootloader uses to load or map firmware into the appropriate memory regions.  
 
 
 
