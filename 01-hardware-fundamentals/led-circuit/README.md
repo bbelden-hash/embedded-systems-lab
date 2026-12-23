@@ -358,6 +358,13 @@ Helps one understand why the linker produced a particular memory layout.
 * Which linker-defined symbols were created.  
 * Where alignment and padding were introduced.  
 
+#### To correct the flash configuration:  
+```idf.py menuconfig```: provides an interactive terminal interface for configuring ESP-IDF. It manages the configuration values and their dependencies in ```sdkconfig```.  
+
+#### Flash and monitor  
+```idf.py -p /dev/ttyACM0 flash monitor```  -- compiled RISC-V application finally executes on the microcontroller  
+
+
 
 
 

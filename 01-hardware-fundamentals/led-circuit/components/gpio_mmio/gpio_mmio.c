@@ -1,0 +1,116 @@
+#include "include/gpio_mmio.h"
+
+/*
+    ESP32-C3 Technical Reference Manual, Chapter 3 
+    GPIO peripheral occupies the address range 0x60004000 through 0x60004FFF
+
+    Chapter 5 defines the offsets of the individual GPIO registers 
+    GPIO_OUT_REG - offset 0x0004, absolute address 0x60004004
+    GPIO_OUT_W1TS_REG - offset 0x0008, absolute address 0x60004008
+    GPIO_OUT_W1TC_REG - offset 0x000C, absolute address 0x6000400C
+    ...
+*/
+
+#define GPIO_SUPPORTED_PINS (1U << 4U)
+
+#define GPIO_BASE_ADDR      0x60004000U
+
+#define GPIO_OUT_REG        (GPIO_BASE_ADDR + 0x0004U)
+#define GPIO_OUT_W1TS_REG   (GPIO_BASE_ADDR + 0x0008U)
+#define GPIO_OUT_W1TC_REG   (GPIO_BASE_ADDR + 0x000CU)
+
+#define GPIO_ENABLE_REG         (GPIO_BASE_ADDR + 0x0020U)
+#define GPIO_ENABLE_W1TS_REG    (GPIO_BASE_ADDR + 0x0024U)
+#define GPIO_ENABLE_W1TC_REG    (GPIO_BASE_ADDR + 0x0028U)
+
+#define IO_MUX_BASE_ADDR 0x60009000U
+#define IO_MUX_GPIO_REG(pin) \
+    (IO_MUX_BASE_ADDR + 0x04U + (4U * (pin)))
+
+#define IO_MUX_MCU_SEL_SHIFT 12U
+#define IO_MUX_MCU_SEL_MASK  (0x7U << IO_MUX_MCU_SEL_SHIFT) // 0111 0000 0000 0000
+#define IO_MUX_GPIO_FUNC 1U // 0000 0000 0000 0001 -- selects the GPIO function
+
+// ESP32-C3 Technical Reference Manual, register 5.17
+#define GPIO_FUNC_OUT_SEL_CFG_REG(pin) \
+    (GPIO_BASE_ADDR + 0x0554U + (4U * (pin)))
+#define GPIO_MATRIX_GPIO_OUT 128U // binary: 0 1000 0000
+#define GPIO_MATRIX_OEN_SEL  (1U << 9) // sets bit 9: 0000 0010 0000 0000
+#define GPIO_MATRIX_CFG_MASK 0x7FFU // clears existing config
+
+#define GPIO_PIN_REG(pin) \
+    (GPIO_BASE_ADDR + 0x0074U + (4U * (pin)))
+#define GPIO_PAD_DRIVER_MASK (1U << 2) // 0000 0000 0000 0100
+
+#define IO_MUX_FUN_WPU (1U << 8) // pull-up bit: 0000 0001 0000 0000
+#define IO_MUX_FUN_WPD (1U << 9) // pull-down bit: 0000 0010 0000 0000
+
+#define MMIO32(addr) (*(volatile uint32_t *)(addr)) // allows treating a physical register address as a 32-bit volatile
+
+void gpio_mmio_set(uint32_t pin) {
+
+    if (pin >= 22U) {
+        return;
+    }
+    if (!(GPIO_SUPPORTED_PINS & (1U << pin))) {
+        return;
+    }
+
+    MMIO32(GPIO_OUT_W1TS_REG) = (1U << pin);
+}
+
+void gpio_mmio_clear(uint32_t pin) {
+
+    if (pin >= 22U) {
+        return;
+    }
+    if (!(GPIO_SUPPORTED_PINS & (1U << pin))) {
+        return;
+    }
+
+    MMIO32(GPIO_OUT_W1TC_REG) = (1U << pin);
+}
+
+void gpio_mmio_config_output(uint32_t pin) {
+
+    if (pin >= 22U) {
+        return;
+    }
+    if (!(GPIO_SUPPORTED_PINS & (1U << pin))) {
+        return;
+    }
+
+    MMIO32(GPIO_ENABLE_W1TC_REG) = (1U << pin);
+
+    // configuring the IO MUX register in correspondence to parameter 'pin' to GPIO
+    uint32_t io_reg = MMIO32(IO_MUX_GPIO_REG(pin)); // could be value of last-used or reset value of 0(000) 1011 0000 0000
+    printf("old IO/MUX register %" PRIu32 ": 0x%08" PRIX32 "\n", pin, io_reg);
+    uint32_t io_mask = ~(IO_MUX_MCU_SEL_MASK); // 1(000) 1111 1111 1111
+    io_reg = io_reg & io_mask;
+    uint32_t io_set = (IO_MUX_GPIO_FUNC << IO_MUX_MCU_SEL_SHIFT); // 0(001) 0000 0000 0000
+    io_reg = io_reg | io_set;
+    uint32_t pull_up = ~(IO_MUX_FUN_WPU); // 1111 1110 1111 1111
+    uint32_t pull_down = ~(IO_MUX_FUN_WPD); // 1111 1101 1111 1111
+    io_reg = io_reg & (pull_up | pull_down);
+    MMIO32(IO_MUX_GPIO_REG(pin)) = io_reg;
+    printf("new IO/MUX register %" PRIu32 ": 0x%80" PRIX32 "\n", pin, io_reg);
+
+    // configure the GPIO matrix -- selects the signal source: GPIO_OUT_REG, UART, SPI, PWM
+    // 128(10) is special signal index assigned to software-controlled GPIO output
+    uint32_t gpio_mat_reg = MMIO32(GPIO_FUNC_OUT_SEL_CFG_REG(pin));
+    uint32_t matrix_mask = ~(GPIO_MATRIX_CFG_MASK);
+    gpio_mat_reg = gpio_mat_reg & matrix_mask;
+    uint32_t matrix_set = (GPIO_MATRIX_GPIO_OUT | GPIO_MATRIX_OEN_SEL);
+    gpio_mat_reg = gpio_mat_reg | matrix_set;
+    MMIO32(GPIO_FUNC_OUT_SEL_CFG_REG(pin)) = gpio_mat_reg; // lower 12 bits now contain 0x480
+
+    // how the pin in this implementation drives the circuit, GPIO pin config register
+    // push-pull: GPIO# supplies current to LED directly when output is HIGH
+    uint32_t gpio_pin_reg = MMIO32(GPIO_PIN_REG(pin));
+    uint32_t pad_driver_mask = ~(GPIO_PAD_DRIVER_MASK); // 1111 1111 1111 1011
+    gpio_pin_reg = gpio_pin_reg & pad_driver_mask; // clears the PAD_DRIVER bit
+    MMIO32(GPIO_PIN_REG(pin)) = gpio_pin_reg;
+
+    gpio_mmio_clear(pin);
+    MMIO32(GPIO_ENABLE_W1TS_REG) = (1U << pin);
+}

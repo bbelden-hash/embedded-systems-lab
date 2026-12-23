@@ -538,6 +538,12 @@ If the problem is an incompatible function argument, then the problem is detecte
 If the problem is a declared and called function with no available definition, then the problem is detected by the linker.  
 If the problem is an invalid memory access during execution, then the problem is detected by/at runtime/hardware.  
 
+NOTE:   
+I have decided to move away from the theory via AI and work hands on with the robot and when questions and issues arise ... I will ask chat.  
+My source of theory knowledge will intially come from: "Making Embedded Systems: Design Patterns for Great Software" and "Bare-Metal Embedded C Programming: Develop high-performance embedded systems with C for Arm microcontrollers".
+
+
+
 
 
 
