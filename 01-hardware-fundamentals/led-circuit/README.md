@@ -372,8 +372,11 @@ The delay is implemented by using a simple 'for' loop and in-between each delay 
 An analysis of the delay RISC assembly can be found: ```led-circuit/analysis/experiment_1_disassembly.txt```  
 The circuit used to control the LED is the simple LED1 circuit -- the image can be found above (figure 1)  
 
-#### Experiment 2
+#### Experiment 2  
+Wiring multiple LEDs using different GPIO pins as sources and the same 'G' pin as ground.  
+The electrical schematic, LED4 (figure 2):  
 
+<img src="images/LED4.png" alt="LED4" width="500">  
 
 
 
