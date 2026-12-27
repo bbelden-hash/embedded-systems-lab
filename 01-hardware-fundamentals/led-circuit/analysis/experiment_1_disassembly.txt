@@ -1,0 +1,83 @@
+riscv32-esp-elf-objdump -d \
+    --disassemble=software_delay \
+    build/led_circuit.elf
+
+RISC-V disassembly analysis:
+
+1. Function prologue
+    4200928e: addi sp,sp,-16 # allocates 16 bytes on the stack
+    42009290: sw zero,12(sp) # init volatile counter to zero at (sp + 12) == volatile uint32_t i = 0;
+
+2. Initial condition check
+    42009292: j 4200929a # immediately jump to the loop condition before performing the first increment
+
+3. Counter increment (i++;)
+    42009294: lw a5,12(sp) # load 'i' from stack memory into 'a5'
+    42009296: addi a5,a5,1 # increment 'a5' by one
+    42009298: sw a5,12(sp) # write the updated value back to stack memory
+
+4. Conditional branch (i < iterations)
+    4200929a: lw a5,12(sp)
+    4200929c: bltu a5,a0,42009294
+
+5. Function epilogue -- restores the stack pointer and returns to the caller
+    420092a0: addi sp,sp,16
+    420092a2: ret
+
+How much work is actually being performed?
+    lw a5, 12(sp)
+    addi a5, a5, 1
+    sw a5, 12(sp)
+    lw a5, 12(sp)
+    bltu a5, a0, 42009294
+5 instructions per iteration -- software_delay(5000000U)
+5(5000000) + 7 = 25,000,007 instructions
+
+simulate: software_delay(2U)
+    assume: 
+        a0 = 2
+        a5 = Unknown
+        sp = 0x3FC90000 (stack pointer)
+        zero = 0
+        ra = return address
+
+    addi sp,sp,-16
+        sp = 0x3FC90000 - 0x10
+        sp = 0x3FC8FFF0
+
+    sw zero,12(sp)
+        MEM[0x3FC8FFF0 + 0xC = 0x3FC8FFFC]
+        MEM[0x3FC8FFFC] = 0 (volatile)
+
+    j 4200929a 
+        --> jump directly to 4200929a
+
+    4200929a: lw a5,12(sp)
+        a5 = MEM[0x3FC8FFFC]
+        a5 = 0
+
+    bltu a5,a0,42009294
+        a5 = 0
+        a0 = 2
+        0 < 2 --> True
+        --> jump to 0x42009294
+
+    ...
+
+BIG NOTE:
+The CPU controls the GPIO peripheral, but it does not directly generate the voltage at the GPIO pin on every clock cycle ...
+
+When gpio_mmio_set(GPIO4); executes, the driver writes a bit mask to GPIO_OUT_W1TS_REG -- 0000 0000 0000 0000 0000 0000 0001 0000
+The GPIO peripheral receives that write and sets bit 4 of its output latch
+Once that write is complete, the CPU is free to execute its next instruction
+
+The GPIO output latch is a hardware storage circuit inside the ESP32-C3.
+As long as bit 4 remains set, the pin is configured correctly and the output driver remains enabled, GPIO4 continues driving a HIGH signal.
+It does not matter whether the CPU is currently:
+    incrementing a loop counter
+    performing arithmetic
+    accessing SRAM
+    executing an unrelated function
+The GPIO peripheral maintains its output independently of those instructions.
+
+
