@@ -34,7 +34,7 @@ Current returns to GND
 The LED emits light  
 When GPIO3 is set LOW, there is ~0V across the complete series circuit, so the LED turns off.  
 
-LED1 electrical schematic:  
+LED1 electrical schematic (figure 1):  
 <img src="images/led1_electrical_schematic.png" alt="LED1" width="500">  
 
 #### Resistor:
@@ -363,6 +363,18 @@ Helps one understand why the linker produced a particular memory layout.
 
 #### Flash and monitor  
 ```idf.py -p /dev/ttyACM0 flash monitor```  -- compiled RISC-V application finally executes on the microcontroller  
+
+## Experiments  
+
+#### Experiment 1  
+Blink a led while keeping the processor occupied using software delays. Software delay function can be found: ```led-circuit/components/delays/delays.c```  
+The delay is implemented by using a simple 'for' loop and in-between each delay GPIO4 is set HIGH then cleared LOW ...  
+An analysis of the delay RISC assembly can be found: ```led-circuit/analysis/experiment_1_disassembly.txt```  
+The circuit used to control the LED is the simple LED1 circuit -- the image can be found above (figure 1)  
+
+#### Experiment 2
+
+
 
 
 

@@ -3,10 +3,15 @@
 ## Directory layout:
 ```text
 01-hardware-fundamentals/
-├── binary-counter/
-├── button-input/
 ├── led-circuit/
+        └── analysis/
+                └── experiment_1_disassembly.txt
         └── components/
+                └── delays/
+                        └── include/
+                                └── delays.h
+                        └── CMakeLists.txt
+                        └── delays.c
                 └── gpio_mmio/
                         └── include/
                                 └── gpio_mmio.h
