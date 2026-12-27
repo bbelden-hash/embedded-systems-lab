@@ -11,7 +11,10 @@
     ...
 */
 
-#define GPIO_SUPPORTED_PINS (1U << 4U)
+#define GPIO_SUPPORTED_PINS ((1U << 4U) | \
+                             (1U << 5U) | \
+                             (1U << 6U) | \
+                             (1U << 7U))
 
 #define GPIO_BASE_ADDR      0x60004000U
 
@@ -43,7 +46,7 @@
 #define GPIO_PAD_DRIVER_MASK (1U << 2) // 0000 0000 0000 0100
 
 #define IO_MUX_FUN_WPU (1U << 8) // pull-up bit: 0000 0001 0000 0000
-#define IO_MUX_FUN_WPD (1U << 9) // pull-down bit: 0000 0010 0000 0000
+#define IO_MUX_FUN_WPD (1U << 7) // pull-down bit: 0000 0000 1000 0000
 
 #define MMIO32(addr) (*(volatile uint32_t *)(addr)) // allows treating a physical register address as a 32-bit volatile
 
@@ -102,7 +105,7 @@ void gpio_mmio_config_output(uint32_t pin) {
     gpio_mat_reg = gpio_mat_reg & matrix_mask;
     uint32_t matrix_set = (GPIO_MATRIX_GPIO_OUT | GPIO_MATRIX_OEN_SEL);
     gpio_mat_reg = gpio_mat_reg | matrix_set;
-    MMIO32(GPIO_FUNC_OUT_SEL_CFG_REG(pin)) = gpio_mat_reg; // lower 12 bits now contain 0x480
+    MMIO32(GPIO_FUNC_OUT_SEL_CFG_REG(pin)) = gpio_mat_reg; // lower 12 bits now contain 0x280
 
     // how the pin in this implementation drives the circuit, GPIO pin config register
     // push-pull: GPIO# supplies current to LED directly when output is HIGH
