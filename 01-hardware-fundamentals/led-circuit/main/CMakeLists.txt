@@ -1,5 +1,5 @@
 idf_component_register(
     SRCS "main.c"
     INCLUDE_DIRS "."
-    PRIV_REQUIRES gpio_mmio delays
+    PRIV_REQUIRES led led_patterns
 )
